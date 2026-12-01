@@ -1,0 +1,63 @@
+id = "io.gizlet.rayui-gallery"
+version = "0.1.0"
+name = "rayui gallery"
+kind = "app"
+category = "app"
+description = "Every component and design token of rayui, the Rust and raylib UI library behind Gizlet's look: buttons, lists, tiles, dialogs, the on-screen keyboard, themes and densities."
+subcategories = ["developer"]
+color = "#34B6FF"
+license = "MIT"
+runtime = 1
+icon = "store/icon.png"
+screenshots = [
+  "store/screenshots/components.png",
+  "store/screenshots/lists.png",
+  "store/screenshots/tiles.png",
+  "store/screenshots/tokens.png",
+  "store/screenshots/keyboard.png",
+  "store/screenshots/light.png",
+]
+
+[names]
+zh-CN = "rayui 组件库"
+
+[descriptions]
+zh-CN = "rayui 的全部组件和设计 token。rayui 是 Gizlet 界面风格背后的 Rust + raylib UI 库：按钮、列表、卡片、对话框、屏幕键盘、深浅主题和两档密度。"
+
+[links]
+website = "https://gizlet.github.io/rayui/"
+
+[[controls]]
+button = "dpad"
+action = "Move the focus"
+actions = { zh-CN = "移动焦点" }
+
+[[controls]]
+button = "a"
+action = "Select"
+actions = { zh-CN = "选择" }
+
+[[controls]]
+button = "b"
+action = "Back, or quit on the first page"
+actions = { zh-CN = "返回；首页时退出" }
+
+[[controls]]
+button = "x"
+action = "Star a tile"
+actions = { zh-CN = "收藏卡片" }
+
+[[controls]]
+button = "l"
+action = "Previous tab"
+actions = { zh-CN = "上一个标签页" }
+
+[[controls]]
+button = "r"
+action = "Next tab"
+actions = { zh-CN = "下一个标签页" }
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/rayui-gallery"

@@ -1,0 +1,25 @@
+[package]
+name = "rayui-gallery"
+version = "0.1.0"
+description = "rayui gallery: every rayui component and design token, as a Gizlet app"
+edition = "2021"
+license = "MIT"
+rust-version = "1.88"
+repository = "https://github.com/gizlet/rayui-gallery"
+publish = false
+
+[[bin]]
+name = "rayui-gallery"
+path = "src/main.rs"
+
+[features]
+# Gizlet OS: link Gizlet runtime 1's libraylib.so (DRM, OpenGL ES) and read
+# the handheld's controls from evdev. See build.rs.
+gizlet-os = ["rayui/gizlet-os"]
+
+[dependencies]
+rayui = { git = "https://github.com/gizlet/rayui", tag = "v0.1.0" }
+
+[profile.release]
+lto = "thin"
+strip = true
