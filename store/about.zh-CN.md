@@ -12,7 +12,7 @@ rayui 组件库带你逛一遍 [rayui](https://github.com/gizlet/rayui)。rayui 
 
 - 在任何地方都可以用 L 和 R 切换标签页。B 返回，在第一页时退出。
 - 在设置里换一个品牌色，所有标签页都会跟着变。
-- 想自己做应用？整个组件库只有一个 Rust 文件，可以在 [GitHub](https://github.com/gizlet/rayui-gallery) 上看源码，也可以在浏览器里试试 rayui：[gizlet.github.io/rayui](https://gizlet.github.io/rayui/)。
+- 想自己做应用？整个组件库只有一个 Rust 文件，可以在 [GitHub](https://github.com/gizlet/rayui-gallery) 上看源码，也可以在浏览器里试试 rayui：[rayui.gizlet.io](https://rayui.gizlet.io/)。
 
 ## 致谢
 

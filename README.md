@@ -2,7 +2,7 @@
 
 A Gizlet app that shows every component and design token of [rayui](https://github.com/gizlet/rayui), the Rust and raylib UI library behind Gizlet's look. It is also a small, complete example of a third-party app built with rayui: one `src/main.rs`, a `gizlet.toml` and a packaging script.
 
-Install it from the [Gizlet Store](https://gizlet.io/github.com/gizlet/rayui-gallery), or try it in a browser on [rayui's page](https://gizlet.github.io/rayui/).
+Install it from the [Gizlet Store](https://gizlet.io/github.com/gizlet/rayui-gallery), or try it in a browser on [rayui's page](https://rayui.gizlet.io/).
 
 | Tab | Shows |
 | --- | --- |

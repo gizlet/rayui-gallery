@@ -26,7 +26,7 @@ zh-CN = "rayui 组件库"
 zh-CN = "rayui 的全部组件和设计 token。rayui 是 Gizlet 界面风格背后的 Rust + raylib UI 库：按钮、列表、卡片、对话框、屏幕键盘、深浅主题和两档密度。"
 
 [links]
-website = "https://gizlet.github.io/rayui/"
+website = "https://rayui.gizlet.io/"
 
 [about]
 en = "store/about.en.md"

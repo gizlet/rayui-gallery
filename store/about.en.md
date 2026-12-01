@@ -12,7 +12,7 @@ rayui gallery is a tour of [rayui](https://github.com/gizlet/rayui), the Rust an
 
 - L and R switch tabs from anywhere. B goes back, and quits from the first page.
 - Change the brand color in Settings and watch every tab follow it.
-- Building your own app? The whole gallery is one Rust file. Read it on [GitHub](https://github.com/gizlet/rayui-gallery), or try rayui in your browser at [gizlet.github.io/rayui](https://gizlet.github.io/rayui/).
+- Building your own app? The whole gallery is one Rust file. Read it on [GitHub](https://github.com/gizlet/rayui-gallery), or try rayui in your browser at [rayui.gizlet.io](https://rayui.gizlet.io/).
 
 ## Credits
 
