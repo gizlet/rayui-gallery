@@ -2,7 +2,7 @@
 
 A Gizlet app that shows every component and design token of [rayui](https://github.com/gizlet/rayui), the Rust and raylib UI library behind Gizlet's look. It is also a small, complete example of a third-party app built with rayui: one `src/main.rs`, a `gizlet.toml` and a packaging script.
 
-Install it from the [Gizlet Store](https://gizlet.io/github.com/gizlet/rayui-gallery), or try it in a browser on [rayui's page](https://gizlet.github.io/rayui/).
+Install it from the [Gizlet Store](https://gizlet.io/github.com/gizlet/rayui-gallery), or try it in a browser on [rayui's page](https://rayui.gizlet.io/).
 
 | Tab | Shows |
 | --- | --- |
@@ -17,24 +17,32 @@ L and R switch tabs, the D-pad moves, A selects and B goes back (and quits from 
 ## Running and building
 
 ```sh
-cargo run
+./scripts/dev.sh run    # cargo run
+./scripts/dev.sh test   # cargo test
 ```
 
-`RAYUI_WINDOW=640x480 cargo run` shows it at the handheld's size. To package it for Gizlet OS, with zig, the Rust target `aarch64-unknown-linux-gnu` and Gizlet runtime 1's `libraylib.so` (built in [gizlet/os](https://github.com/gizlet/os) with `bazel build --config=r36s //runtime:raylib`):
+`RAYUI_WINDOW=640x480 ./scripts/dev.sh run` shows it at the handheld's size. To package it for Gizlet OS, with Python 3.11 or newer (set `PYTHON` if `python3` is older, as on macOS), zig, the Rust target `aarch64-unknown-linux-gnu` and Gizlet runtime 1's `libraylib.so` (built in [gizlet/os](https://github.com/gizlet/os) with `bazel build --config=r36s //runtime:raylib`):
 
 ```sh
-GIZLET_RAYLIB_LIB=/path/to/runtime ./scripts/package.sh
+GIZLET_RAYLIB_LIB=/path/to/runtime ./scripts/dev.sh package
 ```
 
 This writes `dist/io.gizlet.rayui-gallery-<version>-aarch64-unknown-linux-gnu-lite.gzl`.
+
+The Store has the Gizlet OS package only for now. The gallery runs on Windows, macOS and Linux desktops with `./scripts/dev.sh run`, but Windows and macOS Store packages are not built yet.
 
 | File | Holds |
 | --- | --- |
 | `src/main.rs` | The whole app: state, `view` and `update` |
 | `gizlet.toml` | The Store listing and package ([format](https://github.com/gizlet/gizlet/blob/main/docs/gizlet-toml.md)) |
+| `scripts/dev.sh` | The `run`, `build`, `test` and `package` entry point |
 | `scripts/package.sh`, `scripts/pack.py`, `scripts/zig-cc` | Cross-building for the handheld and packing the `.gzl` |
-| `store/` | The icon and 640×480 screenshots |
+| `store/` | The Store art and about pages: `icon.svg` and `cover.svg` with their PNG exports, 640×480 screenshots, and `about.*.md` |
 | `.github/workflows/ci.yml` | Builds and packages on every change; a new `version` in `gizlet.toml` on `main` publishes a release to the Gizlet Store |
+
+## Store art
+
+The icon is a full-bleed, opaque 512×512 square: the Store rounds its corners itself. Edit `store/icon.svg` or `store/cover.svg`, then export both with `./store/render.sh`, which needs `rsvg-convert` (librsvg) and rayui's fonts (found in cargo's git checkouts, or set `RAYUI_FONTS`).
 
 ## Releasing
 

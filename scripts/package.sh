@@ -2,8 +2,9 @@
 # scripts/package.sh [OUT]: builds rayui gallery for aarch64 Gizlet OS and
 # assembles the app folder (dist/rayui-gallery by default) and its .gzl.
 #
-# Needs Python 3.11+, zig, the Rust target aarch64-unknown-linux-gnu and Gizlet
-# runtime 1's libraylib.so: set GIZLET_RAYLIB_LIB to the folder holding it.
+# Needs Python 3.11+ (set PYTHON if python3 is older), zig, the Rust target
+# aarch64-unknown-linux-gnu and Gizlet runtime 1's libraylib.so: set
+# GIZLET_RAYLIB_LIB to the folder holding it.
 # gizlet/os builds it with `bazel build --config=r36s //runtime:raylib`.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -30,4 +31,4 @@ mkdir -p "$out/bin" "$out/licenses"
 cp "target/$target/release/rayui-gallery" "$out/bin/rayui-gallery"
 cp LICENSE "$out/licenses/rayui-gallery-MIT.txt"
 cp licenses/* "$out/licenses/"
-python3 scripts/pack.py "$out" "$target"
+"${PYTHON:-python3}" scripts/pack.py "$out" "$target"
