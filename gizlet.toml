@@ -1,5 +1,5 @@
 id = "io.gizlet.rayui-gallery"
-version = "0.1.0"
+version = "0.1.1"
 name = "rayui gallery"
 kind = "app"
 category = "app"
@@ -9,6 +9,7 @@ color = "#34B6FF"
 license = "MIT"
 runtime = 1
 icon = "store/icon.png"
+cover = "store/cover.png"
 screenshots = [
   "store/screenshots/components.png",
   "store/screenshots/lists.png",
@@ -26,6 +27,10 @@ zh-CN = "rayui 的全部组件和设计 token。rayui 是 Gizlet 界面风格背
 
 [links]
 website = "https://gizlet.github.io/rayui/"
+
+[about]
+en = "store/about.en.md"
+zh-CN = "store/about.zh-CN.md"
 
 [[controls]]
 button = "dpad"

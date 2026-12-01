@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4CC6FF"/>
+      <stop offset="1" stop-color="#1A84E4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.2" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="24" cy="24" r="3" fill="#FFFFFF" fill-opacity="0.12"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#062B4D" flood-opacity="0.45"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#062B4D" flood-opacity="0.35"/>
+    </filter>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232936"/>
+      <stop offset="1" stop-color="#171B23"/>
+    </linearGradient>
+    <clipPath id="t1"><rect x="1036" y="436" width="196" height="216" rx="24"/></clipPath>
+    <clipPath id="t2"><rect x="1256" y="436" width="196" height="216" rx="24"/></clipPath>
+    <clipPath id="t3"><rect x="1476" y="436" width="196" height="216" rx="24"/></clipPath>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#dots)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <g font-family="Space Grotesk" font-weight="700" fill="#FFFFFF">
+    <text x="236" y="540" font-size="236" letter-spacing="-6">rayui</text>
+    <text x="244" y="716" font-size="128" fill-opacity="0.88" letter-spacing="-2">gallery</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1000" y="250" width="708" height="580" rx="44" fill="url(#panel)"/>
+  </g>
+  <rect x="1000.5" y="250.5" width="707" height="579" rx="43.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <rect x="1040" y="290" width="56" height="56" rx="16" fill="#34B6FF"/>
+  <circle cx="1068" cy="306" r="6.5" fill="#123A5C"/>
+  <circle cx="1056" cy="318" r="6.5" fill="#123A5C"/>
+  <circle cx="1080" cy="318" r="6.5" fill="#123A5C"/>
+  <circle cx="1068" cy="330" r="6.5" fill="#123A5C"/>
+  <rect x="1116" y="306" width="120" height="24" rx="12" fill="#E8ECF4"/>
+  <rect x="1592" y="306" width="76" height="24" rx="12" fill="#E8ECF4" fill-opacity="0.85"/>
+
+  <rect x="1036" y="372" width="520" height="40" rx="20" fill="#2A303C"/>
+  <rect x="1060" y="388" width="80" height="8" rx="4" fill="#8A93A6"/>
+  <rect x="1166" y="378" width="132" height="28" rx="14" fill="#34B6FF"/>
+  <rect x="1324" y="388" width="72" height="8" rx="4" fill="#8A93A6"/>
+  <rect x="1424" y="388" width="100" height="8" rx="4" fill="#8A93A6"/>
+
+  <g clip-path="url(#t1)">
+    <rect x="1036" y="436" width="196" height="216" fill="#2C323E"/>
+    <rect x="1036" y="436" width="196" height="130" fill="#C24C44"/>
+    <polygon transform="translate(1134 501)" points="0.0,-40.0 10.0,-13.8 38.0,-12.4 16.2,5.3 23.5,32.4 0.0,17.0 -23.5,32.4 -16.2,5.3 -38.0,-12.4 -10.0,-13.8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="1056" y="590" width="110" height="16" rx="8" fill="#E8ECF4"/>
+    <rect x="1056" y="618" width="70" height="12" rx="6" fill="#8A93A6"/>
+  </g>
+  <g clip-path="url(#t2)">
+    <rect x="1256" y="436" width="196" height="216" fill="#2C323E"/>
+    <rect x="1256" y="436" width="196" height="130" fill="#7C4DFF"/>
+    <path transform="translate(1354 501)" d="M8 -44 L-24 6 L-2 6 L-10 44 L24 -8 L2 -8 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="1276" y="590" width="128" height="16" rx="8" fill="#E8ECF4"/>
+    <rect x="1276" y="618" width="64" height="12" rx="6" fill="#8A93A6"/>
+  </g>
+  <g clip-path="url(#t3)">
+    <rect x="1476" y="436" width="196" height="216" fill="#2C323E"/>
+    <rect x="1476" y="436" width="196" height="130" fill="#2FA36B"/>
+    <rect x="1538" y="465" width="32" height="32" rx="9" fill="#FFFFFF"/>
+    <rect x="1578" y="465" width="32" height="32" rx="9" fill="#FFFFFF"/>
+    <rect x="1538" y="505" width="32" height="32" rx="9" fill="#FFFFFF"/>
+    <rect x="1578" y="505" width="32" height="32" rx="9" fill="#FFFFFF"/>
+    <rect x="1496" y="590" width="100" height="16" rx="8" fill="#E8ECF4"/>
+    <rect x="1496" y="618" width="76" height="12" rx="6" fill="#8A93A6"/>
+  </g>
+  <rect x="1246" y="426" width="216" height="236" rx="32" fill="none" stroke="#34B6FF" stroke-width="8"/>
+
+  <rect x="1036" y="688" width="636" height="104" rx="24" fill="#2A303C"/>
+  <rect x="1068" y="728" width="150" height="16" rx="8" fill="#E8ECF4"/>
+  <rect x="1270" y="734" width="260" height="10" rx="5" fill="#3D4555"/>
+  <rect x="1270" y="734" width="170" height="10" rx="5" fill="#34B6FF"/>
+  <circle cx="1440" cy="739" r="18" fill="#FFFFFF"/>
+  <rect x="1562" y="718" width="78" height="44" rx="22" fill="#34B6FF"/>
+  <circle cx="1618" cy="740" r="16" fill="#FFFFFF"/>
+
+  <g filter="url(#soft)">
+    <rect x="880" y="770" width="230" height="96" rx="48" fill="#FFFFFF"/>
+  </g>
+  <circle cx="928" cy="818" r="26" fill="#34B6FF"/>
+  <path d="M916 818 l9 9 l17 -18" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="972" y="808" width="104" height="20" rx="10" fill="#2A303C"/>
+</svg>

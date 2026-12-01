@@ -78,6 +78,7 @@ jobs:
           rustup component add rustfmt clippy
           cargo fmt --check
           cargo clippy --locked --all-targets -- -D warnings
+          ./scripts/dev.sh test
       - uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab
         with:
           bazelisk-cache: true
@@ -91,7 +92,7 @@ jobs:
         working-directory: gizlet-os
         run: bazel build --config=r36s //runtime:raylib
       - name: Build and package
-        run: GIZLET_RAYLIB_LIB="$PWD/gizlet-os/bazel-bin/runtime" ./scripts/package.sh
+        run: GIZLET_RAYLIB_LIB="$PWD/gizlet-os/bazel-bin/runtime" ./scripts/dev.sh package
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: gizlet-packages
