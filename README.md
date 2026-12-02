@@ -9,7 +9,7 @@ Install it from the [Gizlet Store](https://gizlet.io/github.com/gizlet/rayui-gal
 | Components | Buttons in every style, a switch, a slider, a spinner, progress, the on-screen keyboard, a dialog and toasts |
 | Lists | Settings rows with switches, sliders, choices, checks, values and a busy row |
 | Tiles | A grid of tiles: A opens one on a page of its own, X stars it |
-| Tokens | Color roles, the type scale, shapes and elevation, density, motion and icons |
+| Tokens | Bilingual typography and wrapping, color roles, the type scale, shapes and elevation, density, motion and icons |
 | Settings | Dark or light theme, touch density, brand color and interface sounds, all applied at once |
 
 L and R switch tabs, the D-pad moves, A selects and B goes back (and quits from the first page). On a computer: arrows, Enter, Escape, and Q and E for tabs; the mouse and a gamepad work too.
@@ -30,6 +30,8 @@ GIZLET_RAYLIB_LIB=/path/to/runtime ./scripts/dev.sh package
 This writes `dist/io.gizlet.rayui-gallery-<version>-aarch64-unknown-linux-gnu-lite.gzl`.
 
 The Store has the Gizlet OS package only for now. The gallery runs on Windows, macOS and Linux desktops with `./scripts/dev.sh run`, but Windows and macOS Store packages are not built yet.
+
+The Tokens tab opens with regular and bold mixed Chinese and English text, a narrow wrapping sample, and a bilingual button. Gizlet OS supplies Gizlet Sans through `GIZLET_FONT_DIR`. Older Runtimes without the font pair use rayui's bundled fonts. On desktop, point `GIZLET_FONT_DIR` at a directory containing `GizletSans-Regular.ttf` and `GizletSans-Bold.ttf` to preview the Runtime faces, or run with the variable unset to preview the fallback.
 
 | File | Holds |
 | --- | --- |
