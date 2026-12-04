@@ -6,13 +6,14 @@ Install it from the [Gizlet Store](https://gizlet.io/github.com/gizlet/rayui-gal
 
 | Tab | Shows |
 | --- | --- |
-| Components | Buttons in every style, a switch, a slider, a spinner, progress, the on-screen keyboard, a dialog and toasts |
-| Lists | Settings rows with switches, sliders, choices, checks, values and a busy row |
-| Tiles | A grid of tiles: A opens one on a page of its own, X stars it |
+| Components | Buttons in every style, icon buttons and badges, chips and segmented buttons, a switch, a slider, a spinner, progress, menus and pickers, images, the on-screen keyboard, a dialog and toasts |
+| Lists | Settings rows with switches, sliders, radio choices, values and a busy row, and a language picker |
+| Tiles | A grid of tiles with covers: A opens one on a page of its own, X opens its menu |
+| Shelf | The same games on a 3D carousel: left and right turn it, A opens the front game, X its menu |
 | Tokens | Bilingual typography and wrapping, color roles, the type scale, shapes and elevation, density, motion and icons |
 | Settings | Dark or light theme, touch density, brand color and interface sounds, all applied at once |
 
-L and R switch tabs, the D-pad moves, A selects and B goes back (and quits from the first page). On a computer: arrows, Enter, Escape, and Q and E for tabs; the mouse and a gamepad work too.
+L and R switch tabs, the D-pad moves, A selects, X opens a game's menu and B goes back (and quits from the first page). On a computer: arrows, Enter, Escape, Tab for X, and Q and E for tabs; the mouse and a gamepad work too.
 
 ## Running and building
 
@@ -36,6 +37,7 @@ The Tokens tab opens with regular and bold mixed Chinese and English text, a nar
 | File | Holds |
 | --- | --- |
 | `src/main.rs` | The whole app: state, `view` and `update` |
+| `src/art/` | The four games' covers, abstract pictures made for the gallery and built into the program |
 | `gizlet.toml` | The Store listing and package ([format](https://github.com/gizlet/gizlet/blob/main/docs/gizlet-toml.md)) |
 | `scripts/dev.sh` | The `run`, `build`, `test` and `package` entry point |
 | `scripts/package.sh`, `scripts/pack.py`, `scripts/zig-cc` | Cross-building for the handheld and packing the `.gzl` |
