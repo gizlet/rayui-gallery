@@ -1,9 +1,9 @@
 id = "io.gizlet.rayui-gallery"
-version = "0.1.2"
+version = "0.2.0"
 name = "rayui gallery"
 kind = "app"
 category = "app"
-description = "Every component and design token of rayui, the Rust and raylib UI library behind Gizlet's look: buttons, lists, tiles, dialogs, the on-screen keyboard, themes and densities."
+description = "Every component and design token of rayui, the Rust and raylib UI library behind Gizlet's look: buttons, chips, lists, menus, pickers, tiles with covers, a 3D shelf, dialogs, the on-screen keyboard, themes and densities."
 subcategories = ["developer"]
 color = "#34B6FF"
 license = "MIT"
@@ -14,6 +14,8 @@ screenshots = [
   "store/screenshots/components.png",
   "store/screenshots/lists.png",
   "store/screenshots/tiles.png",
+  "store/screenshots/shelf.png",
+  "store/screenshots/menu.png",
   "store/screenshots/tokens.png",
   "store/screenshots/keyboard.png",
   "store/screenshots/light.png",
@@ -23,7 +25,7 @@ screenshots = [
 zh-CN = "rayui 组件库"
 
 [descriptions]
-zh-CN = "rayui 的全部组件和设计 token。rayui 是 Gizlet 界面风格背后的 Rust + raylib UI 库：按钮、列表、卡片、对话框、屏幕键盘、深浅主题和两档密度。"
+zh-CN = "rayui 的全部组件和设计 token。rayui 是 Gizlet 界面风格背后的 Rust + raylib UI 库：按钮、Chip、列表、菜单、选择器、带封面的卡片、3D 货架、对话框、屏幕键盘、深浅主题和两档密度。"
 
 [links]
 website = "https://rayui.gizlet.io/"
@@ -49,8 +51,8 @@ actions = { zh-CN = "返回；首页时退出" }
 
 [[controls]]
 button = "x"
-action = "Star a tile"
-actions = { zh-CN = "收藏卡片" }
+action = "Open a game's menu"
+actions = { zh-CN = "打开游戏的菜单" }
 
 [[controls]]
 button = "l"

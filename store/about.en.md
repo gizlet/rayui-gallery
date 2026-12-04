@@ -2,9 +2,10 @@ rayui gallery is a tour of [rayui](https://github.com/gizlet/rayui), the Rust an
 
 ## What's inside
 
-- **Components**: buttons in every style, a switch, a slider, a spinner, progress bars, the on-screen keyboard, a dialog and toasts.
-- **Lists**: settings rows with switches, sliders, choices, checks, values and a busy row.
-- **Tiles**: a grid of launcher-style tiles. Open one on its own page, or star it.
+- **Components**: buttons in every style, icon buttons and badges, chips and segmented buttons, a switch, a slider, a spinner, progress bars, menus and pickers, pictures, the on-screen keyboard, a dialog and toasts.
+- **Lists**: settings rows with switches, sliders, radio choices, values and a busy row, and a language picker.
+- **Tiles**: a grid of launcher-style tiles with covers. Open one on its own page, or press X for its menu.
+- **Shelf**: the same games on a shelf that turns in 3D. Left and right browse it.
 - **Tokens**: Gizlet Sans regular and bold, mixed Chinese and English text, narrow-column wrapping, a bilingual button, color roles, shapes, density, motion and icons.
 - **Settings**: dark or light theme, touch density, brand color and interface sounds, all applied at once.
 

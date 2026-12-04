@@ -1,11 +1,11 @@
-//! rayui gallery, a Gizlet app: every rayui component and design token, on five tabs, with the
+//! rayui gallery, a Gizlet app: every rayui component and design token, on six tabs, with the
 //! theme, density and brand color switchable at run time. Drive it with a
 //! gamepad, the keyboard (arrows, Enter, Escape, Q/E for tabs) or the mouse.
 
 use rayui::prelude::*;
 use std::collections::BTreeSet;
 
-const TABS: [&str; 5] = ["Components", "Lists", "Tiles", "Tokens", "Settings"];
+const TABS: [&str; 6] = ["Components", "Lists", "Tiles", "Shelf", "Tokens", "Settings"];
 
 const ACCENTS: [(&str, u32); 5] =
     [("Gizlet blue", 0x34b6ff), ("Coral", 0xff6b5b), ("Mint", 0x3ddc97), ("Violet", 0x9b7bff), ("Amber", 0xffb020)];
@@ -21,8 +21,25 @@ const GAMES: [(&str, &str, u32, Icon); 8] = [
     ("World Clock", "Utility", 0x8a4fb0, Icon::Clock),
 ];
 
-const LANGUAGES: [&str; 3] = ["English", "简体中文", "日本語"];
+/// Covers for the first four games: abstract pictures made for the gallery.
+const COVERS: [ImageSource; 4] = [
+    ImageSource::bytes("overeaten", include_bytes!("art/overeaten.png")),
+    ImageSource::bytes("rocket-snail", include_bytes!("art/rocket-snail.png")),
+    ImageSource::bytes("tile-garden", include_bytes!("art/tile-garden.png")),
+    ImageSource::bytes("night-shift", include_bytes!("art/night-shift.png")),
+];
+
+const KINDS: [&str; 5] = ["Arcade", "Racing", "Puzzle", "Adventure", "Platformer"];
+const LAYOUTS: [&str; 3] = ["Grid", "List", "Compact"];
+const LANGUAGES: [&str; 8] =
+    ["English", "简体中文", "繁體中文", "日本語", "Deutsch", "Français", "Español", "Português"];
 const QUALITIES: [&str; 3] = ["Battery saver", "Balanced", "Smooth"];
+const ZOOMS: [(&str, f32); 3] = [("100%", 1.0), ("120%", 1.2), ("140%", 1.4)];
+
+/// Phosphor icons from the Runtime's Gizlet Sans: game-controller,
+/// squares-four, shopping-bag, gear-six, power and printer, named in its
+/// phosphor-icons.json.
+const PHOSPHOR: [char; 6] = ['\u{e26e}', '\u{e464}', '\u{e416}', '\u{e272}', '\u{e3da}', '\u{e3dc}'];
 
 #[derive(Clone, Debug, PartialEq)]
 enum Route {
@@ -45,13 +62,22 @@ enum Msg {
     Airplane,
     Brightness(f32),
     Volume(f32),
-    Language(i8),
+    Language(usize),
+    OpenLanguages,
+    CloseLanguages,
+    Options(usize),
+    CloseOptions,
+    Delete,
+    Shelf(usize),
+    Filter(usize),
+    Layout(usize),
     Quality(usize),
     Star(usize),
     Open(usize),
     Dark,
     Comfortable,
     Accent(i8),
+    Zoom(i8),
     Sounds,
     Downloading,
 }
@@ -62,6 +88,7 @@ struct Gallery {
     dark: bool,
     comfortable: bool,
     accent: usize,
+    zoom: usize,
     sounds: bool,
     wifi: bool,
     bluetooth: bool,
@@ -78,6 +105,12 @@ struct Gallery {
     toasts: u32,
     progress: f32,
     downloading: bool,
+    /// The game whose menu is open.
+    options: Option<usize>,
+    languages_open: bool,
+    shelf: usize,
+    filter: BTreeSet<usize>,
+    layout: usize,
 }
 
 impl Default for Gallery {
@@ -88,6 +121,7 @@ impl Default for Gallery {
             dark: true,
             comfortable: false,
             accent: 0,
+            zoom: 0,
             sounds: true,
             wifi: true,
             bluetooth: false,
@@ -104,6 +138,11 @@ impl Default for Gallery {
             toasts: 0,
             progress: 0.35,
             downloading: false,
+            options: None,
+            languages_open: false,
+            shelf: 0,
+            filter: BTreeSet::from([0]),
+            layout: 0,
         }
     }
 }
@@ -169,11 +208,77 @@ impl Gallery {
             list_row("Show a toast").icon(Icon::Check).on_press(Msg::Toast("Saved")),
         ])
         .fill_width();
+        let chips = column([
+            segmented(LAYOUTS.iter().map(|s| s.to_string()).collect(), self.layout, Msg::Layout),
+            row(KINDS.iter().enumerate().map(|(i, k)| chip(*k, self.filter.contains(&i)).on_press(Msg::Filter(i))))
+                .gap(10.0)
+                .scroll()
+                .fill_width(),
+        ])
+        .gap(18.0)
+        .fill_width();
+        let icon_buttons = column([
+            row([
+                icon_button(Icon::Gear).on_press_hint(Msg::Toast("Text icon button"), "Settings"),
+                icon_button(Icon::Star).button_style(ButtonStyle::Tonal).on_press_hint(Msg::Toast("Starred"), "Star"),
+                icon_button(Icon::Gamepad)
+                    .button_style(ButtonStyle::Filled)
+                    .on_press_hint(Msg::Toast("This is only a gallery"), "Play"),
+                icon_button(Icon::Bag)
+                    .button_style(ButtonStyle::Outlined)
+                    .dot()
+                    .on_press_hint(Msg::Toast("Nothing new in the store"), "Store"),
+            ])
+            .gap(14.0)
+            .align(Align::Center),
+            row([
+                icon(Icon::Bag, 40.0).badge("3"),
+                button("Updates").badge("2").button_style(ButtonStyle::Tonal).on_press(Msg::Toast("2 updates")),
+            ])
+            .gap(24.0)
+            .align(Align::Center),
+        ])
+        .gap(18.0)
+        .fill_width();
+        let menus = column([
+            list_row("Game options")
+                .icon(Icon::Gamepad)
+                .detail("A menu for Rocket Snail")
+                .chevron()
+                .on_press_hint(Msg::Options(1), "Open"),
+            list_row("Language")
+                .icon(Icon::Globe)
+                .detail(LANGUAGES[self.language])
+                .chevron()
+                .on_press_hint(Msg::OpenLanguages, "Choose"),
+        ])
+        .fill_width();
+        let picture = |src: ImageSource, fit: Fit, label: &'static str| {
+            column([image(src).aspect(1.0).fit(fit), text(label).style(Type::Caption).role(Role::OnSurfaceVariant)])
+                .gap(8.0)
+                .fill_width()
+                .focusable()
+        };
+        let images = grid(
+            4,
+            vec![
+                picture(COVERS[1].clone(), Fit::Cover, "Cover"),
+                picture(COVERS[1].clone(), Fit::Contain, "Contain"),
+                picture(COVERS[1].clone(), Fit::Fill, "Fill"),
+                picture("missing-cover.png".into(), Fit::Cover, "Missing"),
+            ],
+        )
+        .gap(14.0)
+        .fill_width();
         let cards = vec![
             card("Buttons", buttons),
             card("Controls", controls),
+            card("Chips and segments", chips),
+            card("Icon buttons and badges", icon_buttons),
             card("Progress", progress),
+            card("Menus and pickers", menus),
             card("Keyboard, dialogs and toasts", overlays),
+            card("Images", images),
         ];
         scrolling(grid(if wide { 2 } else { 1 }, cards).gap(24.0), 1180.0)
     }
@@ -197,11 +302,15 @@ impl Gallery {
                 .icon(Icon::Speaker)
                 .with_slider(self.volume, Some(percent(self.volume)))
                 .on_change(Msg::Volume, 0.05),
-            list_row("Language").icon(Icon::Globe).choice(LANGUAGES[self.language]).on_adjust(Msg::Language),
+            list_row("Language")
+                .icon(Icon::Globe)
+                .detail(LANGUAGES[self.language])
+                .chevron()
+                .on_press_hint(Msg::OpenLanguages, "Choose"),
             section("Performance"),
         ];
         for (i, q) in QUALITIES.iter().enumerate() {
-            rows.push(list_row(*q).checked(self.quality == i).on_press(Msg::Quality(i)));
+            rows.push(list_row(*q).radio(self.quality == i).on_press(Msg::Quality(i)));
         }
         rows.extend([
             section("About"),
@@ -216,24 +325,39 @@ impl Gallery {
     fn tiles(&self) -> Element<Msg> {
         let w = viewport().0.min(1180.0 + 140.0);
         let columns = ((w - 160.0) / 260.0).floor().clamp(2.0, 6.0) as usize;
-        let tiles = GAMES
-            .iter()
-            .enumerate()
-            .map(|(i, (name, kind, color, icon))| {
-                let starred = self.starred.contains(&i);
-                let mut t = tile(*name, rgb(*color))
-                    .detail(*kind)
-                    .icon(*icon)
-                    .on_press_hint(Msg::Open(i), "Open")
-                    .on_secondary(Msg::Star(i), if starred { "Unstar" } else { "Star" })
-                    .key(*name);
-                if starred {
-                    t = t.badge("★");
-                }
-                t
-            })
-            .collect();
+        let tiles = (0..GAMES.len()).map(|i| self.game_tile(i)).collect();
         scrolling(grid(columns, tiles).gap(26.0), 1180.0)
+    }
+
+    /// A game's card, on the Tiles and Shelf tabs: A opens it, X opens its menu.
+    fn game_tile(&self, i: usize) -> Element<Msg> {
+        let (name, kind, color, icon) = GAMES[i];
+        let mut t = tile(name, rgb(color))
+            .detail(kind)
+            .icon(icon)
+            .on_press_hint(Msg::Open(i), "Open")
+            .on_secondary(Msg::Options(i), "Options")
+            .key(name);
+        if let Some(cover) = COVERS.get(i) {
+            t = t.image(cover.clone());
+        }
+        if self.starred.contains(&i) {
+            t = t.badge("★");
+        }
+        t
+    }
+
+    fn shelf(&self) -> Element<Msg> {
+        let cards = (0..GAMES.len()).map(|i| self.game_tile(i).fill()).collect();
+        let (name, kind, ..) = GAMES[self.shelf];
+        column([
+            carousel(self.shelf, cards, Msg::Shelf),
+            text(name).style(Type::Headline),
+            text(kind).role(Role::OnSurfaceVariant),
+        ])
+        .gap(12.0)
+        .center()
+        .fill()
     }
 
     fn tokens(&self, theme: &Theme) -> Element<Msg> {
@@ -322,6 +446,21 @@ impl Gallery {
                 .focusable(),
             section("Icons"),
             grid(columns * 2, icons).gap(8.0).fill_width(),
+            section("Phosphor icons in Gizlet Sans"),
+            custom(|p, r, _| {
+                let c = p.colors();
+                if !p.fonts.has_phosphor() {
+                    let note = "Run with GIZLET_FONT_DIR set to the Runtime's share/fonts";
+                    p.text_mid(note, r.x, r.cy(), 20.0, Weight::Regular, c.on_surface_variant);
+                    return;
+                }
+                let step = (r.w / PHOSPHOR.len() as f32).min(96.0);
+                for (i, glyph) in PHOSPHOR.iter().enumerate() {
+                    p.phosphor(*glyph, r.x + step * (i as f32 + 0.5), r.cy(), 46.0, Weight::Bold, c.on_surface);
+                }
+            })
+            .fill_width()
+            .height(Size::Fixed(64.0)),
         ])
         .gap(14.0);
         scrolling(content, 1100.0)
@@ -337,6 +476,11 @@ impl Gallery {
                 .with_switch(self.comfortable)
                 .on_press(Msg::Comfortable),
             list_row("Brand color").icon(Icon::Sun).choice(ACCENTS[self.accent].0).on_adjust(Msg::Accent),
+            list_row("Zoom")
+                .icon(Icon::Globe)
+                .detail("Everything larger, so the screen holds less")
+                .choice(ZOOMS[self.zoom].0)
+                .on_adjust(Msg::Zoom),
             section("Sound"),
             list_row("Interface sounds").icon(Icon::Speaker).with_switch(self.sounds).on_press(Msg::Sounds),
             section("About"),
@@ -392,6 +536,24 @@ impl Gallery {
                 .into(),
             );
         }
+        if let Some(i) = self.options {
+            let starred = self.starred.contains(&i);
+            return Some(
+                menu(GAMES[i].0)
+                    .item(Icon::Gamepad, "Open", Msg::Open(i))
+                    .item(Icon::Star, if starred { "Unstar" } else { "Star" }, Msg::Star(i))
+                    .danger(Icon::Close, "Delete", Msg::Delete)
+                    .on_back(Msg::CloseOptions)
+                    .into(),
+            );
+        }
+        if self.languages_open {
+            return Some(
+                picker("Language", LANGUAGES.iter().map(|s| s.to_string()).collect(), self.language, Msg::Language)
+                    .on_back(Msg::CloseLanguages)
+                    .into(),
+            );
+        }
         self.toast.as_ref().map(|(t, n)| toast(t.clone(), *n))
     }
 }
@@ -401,6 +563,10 @@ impl App for Gallery {
 
     fn title(&self) -> String {
         "rayui gallery".into()
+    }
+
+    fn zoom(&self) -> f32 {
+        ZOOMS[self.zoom].1
     }
 
     fn theme(&self) -> Theme {
@@ -440,7 +606,8 @@ impl App for Gallery {
             0 => self.components(),
             1 => self.lists(),
             2 => self.tiles(),
-            3 => self.tokens(&theme),
+            3 => self.shelf(),
+            4 => self.tokens(&theme),
             _ => self.settings(),
         };
         page("rayui")
@@ -488,18 +655,41 @@ impl App for Gallery {
             Msg::Airplane => self.airplane = !self.airplane,
             Msg::Brightness(v) => self.brightness = v,
             Msg::Volume(v) => self.volume = v,
-            Msg::Language(d) => self.language = (self.language as i8 + d).rem_euclid(LANGUAGES.len() as i8) as usize,
+            Msg::Language(i) => {
+                self.language = i;
+                self.languages_open = false;
+            }
+            Msg::OpenLanguages => self.languages_open = true,
+            Msg::CloseLanguages => self.languages_open = false,
+            Msg::Options(i) => self.options = Some(i),
+            Msg::CloseOptions => self.options = None,
+            Msg::Delete => {
+                self.options = None;
+                self.show("This is only a gallery");
+            }
+            Msg::Shelf(i) => self.shelf = i,
+            Msg::Filter(i) => {
+                if !self.filter.remove(&i) {
+                    self.filter.insert(i);
+                }
+            }
+            Msg::Layout(i) => self.layout = i,
             Msg::Quality(q) => self.quality = q,
             Msg::Star(i) => {
+                self.options = None;
                 if !self.starred.remove(&i) {
                     self.starred.insert(i);
                     self.show(format!("Starred {}", GAMES[i].0));
                 }
             }
-            Msg::Open(i) => self.nav.push(Route::Game(i)),
+            Msg::Open(i) => {
+                self.options = None;
+                self.nav.push(Route::Game(i));
+            }
             Msg::Dark => self.dark = !self.dark,
             Msg::Comfortable => self.comfortable = !self.comfortable,
             Msg::Accent(d) => self.accent = (self.accent as i8 + d).rem_euclid(ACCENTS.len() as i8) as usize,
+            Msg::Zoom(d) => self.zoom = (self.zoom as i8 + d).rem_euclid(ZOOMS.len() as i8) as usize,
             Msg::Sounds => self.sounds = !self.sounds,
             Msg::Downloading => {
                 if self.progress >= 1.0 {
