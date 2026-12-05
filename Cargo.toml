@@ -1,6 +1,6 @@
 [package]
 name = "rayui-gallery"
-version = "0.2.0"
+version = "0.2.1"
 description = "rayui gallery: every rayui component and design token, as a Gizlet app"
 edition = "2021"
 license = "MIT"
@@ -18,7 +18,7 @@ path = "src/main.rs"
 gizlet-os = ["rayui/gizlet-os"]
 
 [dependencies]
-rayui = { git = "https://github.com/gizlet/rayui", tag = "v0.4.0" }
+rayui = { git = "https://github.com/gizlet/rayui", tag = "v0.4.1" }
 
 [profile.release]
 lto = "thin"
