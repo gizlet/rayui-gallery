@@ -42,7 +42,7 @@ The Tokens tab opens with regular and bold mixed Chinese and English text, a nar
 | `scripts/dev.sh` | The `run`, `build`, `test` and `package` entry point |
 | `scripts/package.sh`, `scripts/pack.py`, `scripts/zig-cc` | Cross-building for the handheld and packing the `.gzl` |
 | `store/` | The Store art and about pages: `icon.svg` and `cover.svg` with their PNG exports, 640×480 screenshots, and `about.*.md` |
-| `.github/workflows/ci.yml` | Builds and packages on every change; a new `version` in `gizlet.toml` on `main` publishes a release to the Gizlet Store |
+| `.github/workflows/ci.yml` | Tests and packages PRs on `/ci`, publishes a development release on every push to `main`, and publishes stable releases from version tags |
 
 ## Store art
 
@@ -50,7 +50,9 @@ The icon is a full-bleed, opaque 512×512 square: the Store rounds its corners i
 
 ## Releasing
 
-Raise `version` in `gizlet.toml` (and `Cargo.toml`) and merge to `main`. CI tags `v<version>`, attaches the `.gzl` to the GitHub release and publishes it to the Gizlet Store.
+Every push to `main` publishes a GitHub pre-release tagged `v<version>-dev.<run number>` and a matching `.gzl` on the Store's dev channel. Pull requests only test and package the app.
+
+To publish a stable release, push the tag `v<version>` on a commit in `main` whose `gizlet.toml` declares that version. The default Store install uses the latest stable release. After tagging, raise the base version in `gizlet.toml` and `Cargo.toml` together and update `Cargo.lock`.
 
 ## License
 

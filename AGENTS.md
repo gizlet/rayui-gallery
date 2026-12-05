@@ -17,7 +17,7 @@ Run these from the repository root. `./scripts/dev.sh test` must pass before eac
 ## Gizlet rules
 
 - `gizlet.toml` describes the app for the Store and devices, as the [format specification](https://github.com/gizlet/gizlet/blob/main/docs/gizlet-toml.md) defines. Keep `id` and the package targets compatible with released versions.
-- A changed `version` on `main` publishes a Store release through CI. Change it only for an agreed release, in `gizlet.toml` and `Cargo.toml` together.
+- Every push to `main` publishes `<version>-dev.<run number>` to the Store's dev channel. To publish a stable release, tag the commit on `main` with `v<version>`. After a stable release, raise the plain base version in `gizlet.toml` and `Cargo.toml` together and update `Cargo.lock`.
 - Design for the R36S: a 640×480 screen, every screen usable with the D-pad, A, and B, and keyboard equivalents on desktop. rayui follows the Launcher's A/B setting in `GIZLET_SWAP_AB` and translates its own words from `GIZLET_LANG`.
 - The gallery keeps no state. Any future saves go under `GIZLET_SAVE_DIR`.
 - Keep the Store art full-bleed: the icon is an opaque square without its own rounded corners or padding. Edit the SVG sources in `store/` and re-export them with `./store/render.sh`. Retake screenshots from the running app at 640×480 when the UI changes.
