@@ -1,6 +1,6 @@
 [package]
 name = "rayui-gallery"
-version = "0.2.2"
+version = "0.2.3"
 description = "rayui gallery: every rayui component and design token, as a Gizlet app"
 edition = "2021"
 license = "MIT"
