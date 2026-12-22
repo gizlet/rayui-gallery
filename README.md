@@ -56,4 +56,4 @@ To publish a stable release, push the tag `v<version>` on a commit in `main` who
 
 ## License
 
-MIT. The app ships rayui's fonts: Inter and Space Grotesk (SIL Open Font License) and Droid Sans Fallback (Apache 2.0), with their licenses in `licenses/`.
+MIT. The app ships rayui's fonts — Inter and Space Grotesk (SIL Open Font License) and Droid Sans Fallback (Apache 2.0) — and its offline IME dictionaries derived from Android PinyinIME (Apache 2.0) and Mozc (BSD-3-Clause, NAIST, ICOT), with their notices in `licenses/`.

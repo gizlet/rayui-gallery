@@ -17,4 +17,4 @@ rayui 组件库带你逛一遍 [rayui](https://github.com/gizlet/rayui)。rayui 
 
 ## 致谢
 
-由 Gizlet 制作，以 MIT 许可证发布。使用了 Inter 和 Space Grotesk 字体（SIL Open Font License）以及 Droid Sans Fallback 字体（Apache 2.0）。
+由 Gizlet 制作，以 MIT 许可证发布。使用了 Inter 和 Space Grotesk 字体（SIL Open Font License）、Droid Sans Fallback 字体（Apache 2.0），以及衍生自 Android PinyinIME（Apache 2.0）与 Mozc（BSD-3-Clause、NAIST、ICOT）的离线输入法词典。
