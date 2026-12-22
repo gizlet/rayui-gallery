@@ -17,4 +17,4 @@ rayui gallery is a tour of [rayui](https://github.com/gizlet/rayui), the Rust an
 
 ## Credits
 
-Made by Gizlet and released under the MIT license. It uses the Inter and Space Grotesk fonts (SIL Open Font License) and Droid Sans Fallback (Apache 2.0).
+Made by Gizlet and released under the MIT license. It uses the Inter and Space Grotesk fonts (SIL Open Font License), Droid Sans Fallback (Apache 2.0), and offline IME dictionaries derived from Android PinyinIME (Apache 2.0) and Mozc (BSD-3-Clause, NAIST, ICOT).
